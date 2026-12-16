@@ -1,82 +1,155 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CLS514 Fluoroquinolones Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLS514 Comprehensive Quiz</title>
 <style>
-body{font-family:Arial;background:#f3f5f9;color:#182235;margin:0;padding:18px}
-main{max-width:760px;margin:auto;background:white;padding:22px;border-radius:16px}
-h1{font-size:23px;color:#173d70}
-.q{padding:15px 0;border-bottom:1px solid #ddd}
-.q p{font-weight:bold}
-label{display:block;padding:9px;margin:5px 0;background:#f1f4f8;border-radius:8px}
-button{background:#174b85;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:17px;width:100%;margin-top:20px}
-#result{font-size:22px;font-weight:bold;margin-top:20px}
-small{color:#667}
+*{box-sizing:border-box}
+body{font-family:Arial;background:#f1f5f9;color:#172033;margin:0;padding:14px}
+main{max-width:850px;margin:auto;background:white;padding:20px;border-radius:14px}
+h1{color:#174b85;font-size:24px}
+.sub{color:#526174;line-height:1.6}
+.q{padding:16px 0;border-bottom:1px solid #ddd}
+.topic{font-size:12px;color:#2875bd;font-weight:bold}
+label{display:block;padding:10px;margin:7px 0;background:#f5f7fa;border-radius:8px}
+button{background:#174b85;color:white;border:0;border-radius:9px;padding:14px;width:100%;font-size:16px}
+#result{display:none;margin-top:20px}
+.wrong{background:#fff1f0;padding:13px;margin:12px 0;border-left:4px solid #d94841}
+.right{background:#effaf1;padding:13px;margin:12px 0;border-left:4px solid #26934a}
 </style>
 </head>
 <body>
 <main>
-<h1>CLS514 – Fluoroquinolones</h1>
-<p><b>Comprehensive Quiz | 30 MCQs | 30 Marks</b></p>
-<p>Choose ONE best answer for each question.</p>
-<form id="quiz"></form>
-<button type="button" onclick="submitQuiz()">Submit Answers</button>
-<div id="result"></div>
+<h1>CLS514 – Comprehensive Examination</h1>
+<p class="sub"><b>70 MCQs | 70 Marks | Lectures 5–12</b><br>Choose ONE best answer. Results and explanations appear after submission.</p>
+<p id="count">Answered: 0 / 70</p>
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Submit Examination</button>
+<section id="result"></section>
 </main>
 <script>
 const questions = [
-["Which bacterial enzymes are the primary targets of fluoroquinolones?",["DNA polymerase and RNA polymerase","DNA gyrase and topoisomerase IV","Beta-lactamase and PBPs","Ribosomal subunits"],1],
-["Inhibition of DNA topoisomerases primarily results in:",["Increased protein synthesis","Impaired DNA replication and cell death","Enhanced cell wall formation","Increased folic acid synthesis"],1],
-["Which target is particularly important in Gram-negative bacteria?",["Topoisomerase IV","DNA gyrase","RNA polymerase","DNA ligase"],1],
-["Which is the key target in Gram-positive bacteria?",["DNA gyrase","Topoisomerase IV","Beta-lactamase","Transpeptidase"],1],
-["Why are fluoroquinolones relatively selective for bacteria?",["Human cells lack the bacterial target enzymes","They only enter bacterial cells","They inhibit human DNA synthesis","They target bacterial cell membranes only"],0],
-["Fluoroquinolones are described in the lecture as:",["Bacteriostatic","Bactericidal","Antifungal","Antiviral"],1],
-["Which statement best describes their spectrum of activity?",["Only Gram-positive bacteria","Only Gram-negative bacteria","Gram-positive, Gram-negative and atypical organisms","Only anaerobic bacteria"],2],
-["Which pharmacokinetic property is highlighted in the lecture?",["Poor oral bioavailability","Excellent oral bioavailability","No tissue distribution","Complete inactivation orally"],1],
-["Why did extensive use of fluoroquinolones contribute to resistance?",["Their narrow spectrum","They were overprescribed","They cannot reach tissues","They inhibit human enzymes"],1],
-["Ciprofloxacin has good activity against:",["Enteric Gram-negative bacteria","Enterococci","Streptococci pneumoniae","Anaerobes"],0],
-["Which organism is included among ciprofloxacin's good-activity targets?",["E. coli","Enterococcus","Streptococcus pneumoniae","Anaerobes"],0],
-["Ciprofloxacin has moderate activity against:",["Pseudomonas and atypical bacteria","Enterococci and anaerobes","All streptococci","Only MSSA"],0],
-["Which group is listed as having poor susceptibility to ciprofloxacin?",["E. coli and Proteus","H. influenzae","Staphylococci and Enterococci","Klebsiella"],2],
-["Which atypical organisms are listed with ciprofloxacin's moderate activity?",["Mycoplasma, Chlamydia and Legionella","E. coli, Proteus and Klebsiella","Staphylococci and Enterococci","Salmonella and Shigella"],0],
-["Levofloxacin, moxifloxacin and gemifloxacin have good activity against:",["Streptococcus pneumoniae","Enterococci","Anaerobes","Only Pseudomonas"],0],
-["Which of these fluoroquinolones has moderate activity against Pseudomonas according to the lecture?",["Moxifloxacin only","Gemifloxacin only","Levofloxacin only","All three equally"],2],
-["The lecture lists which adverse effect involving the nervous system?",["Photosensitivity","Dizziness and confusion","Tendon pigmentation","Hypoglycemia only"],1],
-["Which cardiovascular adverse effect is mentioned?",["Arrhythmias","Hypertension only","Bradycardia only","Heart valve rupture"],0],
-["Which dermatologic adverse effect is associated with fluoroquinolones?",["Photosensitivity","Hair loss","Skin thickening","Vitiligo"],0],
-["Which category is also included among fluoroquinolone adverse effects?",["Developmental effects","Renal stones only","Hearing loss only","Liver fibrosis only"],0],
-["Which of the following is NOT one of the four resistance mechanisms listed?",["Target-site mutation","Membrane permeability changes","Efflux","Increased ribosomal binding"],3],
-["Target-site mutations affect genes encoding which enzymes?",["Type II topoisomerases","Beta-lactamases","Ribosomal proteins","Cell wall synthases"],0],
-["Which set contains the genes associated with target-site resistance?",["gyrA, gyrB, parC and parE","blaTEM, mecA and vanA","ermA, ermB and tetM","rpoB, katG and inhA"],0],
-["How can target-site mutations cause fluoroquinolone resistance?",["Increase drug binding","Alter target structure and reduce drug-binding affinity","Increase antibiotic uptake","Destroy bacterial porins"],1],
-["Qnr proteins contribute to resistance by:",["Binding topoisomerase and preventing antibiotic intercalation","Destroying the bacterial cell wall","Increasing DNA gyrase production","Blocking protein synthesis"],0],
-["Plasmid-mediated quinolone resistance genes are abbreviated:",["PMQR","MDR","ESBL","MRSA"],0],
-["Which organism is given as an example in the Qnr mechanism?",["K. pneumoniae","S. aureus","P. aeruginosa","S. pneumoniae"],0],
-["The aac(6')-Ib-cr variant is associated with:",["Degradation of certain fluoroquinolones","Increased porin expression","DNA gyrase overproduction","Inhibition of efflux pumps"],0],
-["Down-regulation of outer membrane porins leads to:",["Increased membrane permeability","Increased MIC of fluoroquinolones and other drugs","Enhanced antibiotic entry","Loss of all resistance"],1],
-["Which efflux pump is associated with S. aureus in the lecture?",["NorA","patAB","acrAB-tolC","Qnr"],0]
-];
-const form=document.getElementById("quiz");
-questions.forEach((q,i)=>{
- const d=document.createElement("div");d.className="q";
- d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+
- q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("");
- form.appendChild(d);
-});
-function submitQuiz(){
- let score=0,answered=0;
+["Lecture 5","Which bacterial enzymes are the primary targets of fluoroquinolones?",["DNA gyrase and topoisomerase IV","RNA polymerase","30S and 50S ribosomes","Cell wall enzymes"],0,"Fluoroquinolones inhibit DNA gyrase and topoisomerase IV, impairing bacterial DNA replication."],
+["Lecture 5","Which is the key fluoroquinolone target in many Gram-negative bacteria?",["Topoisomerase IV","DNA gyrase","RNA polymerase","Dihydrofolate reductase"],1,"DNA gyrase is the key target in Gram-negative organisms."],
+["Lecture 5","Which is the key target in Gram-positive bacteria?",["DNA gyrase","RNA polymerase","Topoisomerase IV","DNA ligase"],2,"Topoisomerase IV is the key target in Gram-positive organisms."],
+["Lecture 5","Fluoroquinolones are best described as:",["Bacteriostatic","Antifungal","Antiviral","Bactericidal"],3,"Inhibition of essential DNA topoisomerases leads to bacterial cell death."],
+["Lecture 5","Which group is well covered by ciprofloxacin?",["Enteric Gram-negative bacteria","Anaerobes","Streptococcus pneumoniae","Enterococci"],0,"Ciprofloxacin has good activity against E. coli, Proteus and Klebsiella."],
+["Lecture 5","Which drug has moderate Pseudomonas activity among levofloxacin, moxifloxacin and gemifloxacin?",["Moxifloxacin","Levofloxacin","Gemifloxacin","All equally"],1,"The lecture lists moderate Pseudomonas activity for levofloxacin only."],
+["Lecture 5","Which organisms have poor susceptibility to ciprofloxacin?",["E. coli","H. influenzae","Anaerobes","Some atypical bacteria"],2,"Ciprofloxacin has poor activity against anaerobes, streptococci and enterococci."],
+["Lecture 5","Mutations in gyrA cause resistance by changing:",["Drug absorption","Ribosomal binding","Ergosterol synthesis","The drug-binding target"],3,"gyrA encodes a DNA gyrase subunit; mutations can reduce fluoroquinolone binding."],
+["Lecture 5","How does Qnr-mediated resistance work?",["Qnr protects topoisomerase from quinolone action","It destroys the cell wall","It blocks ergosterol synthesis","It inhibits the 30S subunit"],0,"Qnr proteins bind topoisomerase and prevent effective antibiotic interaction."],
+["Lecture 6","Aminoglycosides are generally:",["Bacteriostatic","Bactericidal","Antifungal","Antiviral"],1,"Aminoglycosides cause erroneous protein synthesis and bacterial killing."],
+["Lecture 6","Aminoglycosides bind mainly to:",["50S subunit","23S rRNA","30S subunit","DNA gyrase"],2,"They bind the A-site of 16S rRNA in the 30S subunit."],
+["Lecture 6","A major effect of aminoglycosides is:",["Ergosterol inhibition","DNA gyrase inhibition","Mycolic acid inhibition","mRNA codon misreading"],3,"Codon misreading causes incorrect amino acids to be incorporated into proteins."],
+["Lecture 6","Aminoglycosides have good activity against:",["Aerobic enteric Gram-negative bacteria","Anaerobes","Fungi","Viruses"],0,"The lecture lists E. coli and Klebsiella among good targets."],
+["Lecture 6","Why is aminoglycoside activity poor against anaerobes?",["They bind fungal ergosterol","Uptake depends on oxygen-dependent transport","They inhibit viral polymerase","They act on human ribosomes"],1,"Oxygen-dependent transport is needed for effective aminoglycoside uptake."],
+["Lecture 6","Kidney toxicity is called:",["Ototoxicity","Photosensitivity","Nephrotoxicity","Hepatotoxicity"],2,"Nephrotoxicity is an important renal adverse effect."],
+["Lecture 6","Hearing or balance damage is called:",["Nephrotoxicity","Myelosuppression","Optic neuritis","Ototoxicity"],3,"Ototoxicity can affect hearing and balance and may be irreversible."],
+["Lecture 6","AAC enzymes cause resistance through:",["Acetylation","Phosphorylation","Nucleotidylation","Methylation"],0,"AAC means aminoglycoside acetyltransferase."],
+["Lecture 6","APH enzymes perform:",["Acetylation","Phosphorylation","Nucleotidylation","Hydrolysis"],1,"APH stands for aminoglycoside phosphotransferase."],
+["Lecture 6","ANT enzymes perform:",["Phosphorylation","Acetylation","Nucleotidylation","Oxidation"],2,"ANT stands for aminoglycoside nucleotidyltransferase."],
+["Lecture 7","Tetracyclines are usually:",["Bactericidal","Antiviral","Antifungal","Bacteriostatic"],3,"Tetracyclines inhibit protein synthesis and are generally bacteriostatic."],
+["Lecture 7","Tetracyclines bind to which ribosomal subunit?",["30S","50S","70S","23S"],0,"They bind the 30S subunit and prevent aminoacyl-tRNA docking."],
+["Lecture 7","Which drug is a glycylcycline?",["Doxycycline","Tigecycline","Minocycline","Tetracycline"],1,"Tigecycline is the glycylcycline discussed in the lecture."],
+["Lecture 7","Tigecycline has good activity against:",["Pseudomonas","Proteus","VRE","Providencia"],2,"The lecture lists VRE among organisms covered by tigecycline."],
+["Lecture 7","Tigecycline has poor activity against:",["VRE","MRSA","Many anaerobes","Pseudomonas"],3,"Pseudomonas is specifically listed under poor tigecycline coverage."],
+["Lecture 7","Which adverse effect is associated with tetracyclines?",["Photosensitivity","Orange-red urine","Optic neuritis","QT prolongation"],0,"Tetracyclines can increase sensitivity to sunlight."]
+];questions.push(
+["Lecture 7","Tetracyclines may permanently discolor:",["Adult hair","Developing teeth","Nails","Cornea"],1,"تؤثر التتراسايكلينات في الأسنان أثناء نموها وقد تسبب تغيرًا دائمًا في لونها."],
+["Lecture 7","Tetracyclines are contraindicated in:",["Healthy adults","Patients with fever","Pregnancy and children under 8 years","All patients with infections"],2,"المحاضرة تذكر الحمل والأطفال دون 8 سنوات بسبب تأثيرها في الأسنان النامية."],
+["Lecture 7","Which tetracycline is particularly associated with vertigo?",["Doxycycline","Tigecycline","Tetracycline","Minocycline"],3,"Minocycline is associated with dizziness and vertigo."],
+["Lecture 7","Which gene is associated with ribosomal protection?",["tet(M)","gyrA","rpoB","katG"],0,"tet(M) encodes a ribosomal protection protein that helps displace tetracyclines."],
+["Lecture 7","The tet(X) gene encodes:",["DNA gyrase","Flavin-dependent monooxygenase","RNA polymerase","Beta-lactamase"],1,"Tet(X) encodes an enzyme that modifies and inactivates tetracyclines."],
+
+["Lecture 8","Macrolides primarily bind to which ribosomal subunit?",["30S","16S rRNA","50S","DNA gyrase"],2,"Macrolides bind the 50S ribosomal subunit and affect the peptide exit tunnel."],
+["Lecture 8","Which drug is a macrolide?",["Clindamycin","Gentamicin","Doxycycline","Azithromycin"],3,"Azithromycin is a macrolide antibiotic."],
+["Lecture 8","Clindamycin belongs to which antibiotic class?",["Lincosamides","Macrolides","Aminoglycosides","Tetracyclines"],0,"Clindamycin is a lincosamide that acts on the 50S ribosomal subunit."],
+["Lecture 8","Which adverse effect is particularly associated with clindamycin?",["Ototoxicity","Clostridioides difficile-associated diarrhea","Optic neuritis","Orange-red secretions"],1,"Clindamycin is associated with C. difficile infection and antibiotic-associated colitis."],
+["Lecture 8","The MLSB resistance phenotype involves resistance to:",["Macrolides only","Beta-lactams only","Macrolides, lincosamides and streptogramin B","Aminoglycosides only"],2,"MLSB describes cross-resistance involving macrolides, lincosamides and streptogramin B."],
+["Lecture 8","A common mechanism of MLSB resistance is:",["Ergosterol destruction","DNA gyrase inhibition","Cell wall breakdown","Ribosomal target methylation"],3,"Methylation of the ribosomal target can reduce antibiotic binding."],
+
+["Lecture 9","The initial intensive phase of the standard TB regimen uses:",["Rifampicin, isoniazid, pyrazinamide and ethambutol","Rifampicin alone","Isoniazid and ethambutol only","Pyrazinamide and streptomycin only"],0,"The lecture describes four drugs during the first two months."],
+["Lecture 9","Rifampin inhibits:",["DNA gyrase","DNA-dependent RNA polymerase","30S ribosome","Mycolic acid synthesis"],1,"Rifampin binds the beta-subunit of bacterial RNA polymerase and prevents transcription."],
+["Lecture 9","Which characteristic effect is associated with rifampin?",["Blue urine","Permanent tooth discoloration","Orange-red discoloration of secretions","Severe photosensitivity"],2,"Rifampin can color urine, tears and other secretions orange-red."],
+["Lecture 9","Isoniazid interferes with the synthesis of:",["Ergosterol","Beta-1,3-glucan","Arabinogalactan","Mycolic acids"],3,"Isoniazid prevents mycolic acid synthesis in the mycobacterial cell wall."],
+["Lecture 9","Which vitamin helps prevent isoniazid-associated peripheral neuropathy?",["Pyridoxine (vitamin B6)","Vitamin C","Vitamin D","Vitamin K"],0,"Pyridoxine supplementation is recommended for patients at risk of neuropathy."],
+["Lecture 9","Ethambutol inhibits the production of:",["Mycolic acid","Arabinogalactan","Ergosterol","Folic acid"],1,"Ethambutol inhibits arabinogalactan production in the mycobacterial cell wall."],
+["Lecture 9","Which adverse effect is associated with ethambutol?",["Nephrotoxicity","Ototoxicity","Optic neuritis","Hypoglycemia"],2,"Ethambutol can cause optic neuritis and impaired red-green color discrimination."],
+["Lecture 9","The most common gene associated with pyrazinamide resistance is:",["rpoB","katG","embB","pncA"],3,"Mutations in pncA are the most common finding in pyrazinamide-resistant strains."],
+
+["Lecture 10","Polyenes exert their antifungal action by binding to:",["Ergosterol","Cholesterol only","Beta-lactam proteins","DNA gyrase"],0,"Polyenes bind ergosterol in the fungal cell membrane and disrupt membrane function."],
+["Lecture 10","Which important toxicity is associated with amphotericin B?",["Optic neuritis","Nephrotoxicity","Ototoxicity","Peripheral neuropathy"],1,"Amphotericin B can cause kidney injury and magnesium and potassium wasting."],
+["Lecture 10","Flucytosine is commonly combined with amphotericin B for:",["Influenza","Tuberculosis","Cryptococcal disease","Malaria"],2,"The lecture describes flucytosine combination therapy with amphotericin B for cryptococcal disease."],
+["Lecture 10","Azoles inhibit fungal:",["DNA gyrase","50S ribosome","Neuraminidase","Cytochrome P450-dependent ergosterol synthesis"],3,"Azoles inhibit fungal cytochrome P450, decreasing ergosterol production."],
+["Lecture 10","Which azole is identified as the drug of choice for invasive aspergillosis?",["Voriconazole","Fluconazole","Ketoconazole","Clotrimazole"],0,"The lecture identifies voriconazole as the drug of choice for invasive aspergillosis."]
+);questions.push(
+["Lecture 10","Which antifungal class inhibits beta-1,3-glucan synthesis?",["Polyenes","Azoles","Echinocandins","Antimetabolites"],2,"Echinocandins inhibit beta-1,3-glucan synthesis, an important component of the fungal cell wall."],
+["Lecture 10","Which is a pharmacokinetic limitation of echinocandins?",["No oral formulation","Poor Candida activity","Severe ototoxicity","Inactivation by bacterial enzymes"],0,"The lecture highlights the lack of an oral formulation for echinocandins."],
+["Lecture 10","Which azole has good activity against Zygomycetes according to the lecture?",["Fluconazole","Posaconazole","Voriconazole","Ketoconazole"],1,"Posaconazole is notable for activity against Zygomycetes, unlike voriconazole."],
+["Lecture 11","Which antiviral is the drug of choice for severe HSV encephalitis?",["Oseltamivir","Ganciclovir","IV acyclovir","Zanamivir"],2,"The lecture identifies intravenous acyclovir as the agent of choice for serious HSV infections such as encephalitis."],
+["Lecture 11","Why are valacyclovir and famciclovir often administered less frequently than oral acyclovir?",["They inhibit neuraminidase","They are antifungal agents","They are given only intravenously","They are better absorbed prodrugs"],3,"Valacyclovir and famciclovir are better-absorbed prodrugs, allowing less frequent administration."],
+["Lecture 11","Which adverse effect is a concern with high-dose IV acyclovir?",["Nephrotoxicity","Optic neuritis","Ototoxicity","Hypoglycemia"],0,"IV acyclovir can cause crystal-related kidney injury; hydration and correct renal dosing help prevent it."],
+["Lecture 11","Which drugs are first-line agents for CMV infection?",["Acyclovir and valacyclovir","Ganciclovir and valganciclovir","Oseltamivir and zanamivir","Efavirenz and nevirapine"],1,"Ganciclovir and valganciclovir are first-line drugs for treatment and prevention of CMV infections."],
+["Lecture 11","A major dose-dependent adverse effect of ganciclovir is:",["QT prolongation","Photosensitivity","Myelosuppression","Orange-red secretions"],2,"Ganciclovir and valganciclovir can cause dose-dependent bone marrow suppression."],
+["Lecture 11","Neuraminidase inhibitors prevent influenza replication by:",["Blocking viral DNA integration","Inhibiting fungal ergosterol","Blocking bacterial RNA polymerase","Preventing release of new virions from host cells"],3,"Oseltamivir and zanamivir inhibit neuraminidase, preventing release of new viral particles."],
+["Lecture 11","Zanamivir should be avoided or used cautiously in patients with asthma because it may cause:",["Bronchospasm","Optic neuritis","Nephrotoxicity","Peripheral neuropathy"],0,"The lecture warns about pulmonary adverse effects, including bronchospasm."],
+["Lecture 11","Which HIV drug class forms the usual backbone of many ART regimens?",["Protease inhibitors alone","Two NRTIs","Neuraminidase inhibitors","Polyenes"],1,"The lecture describes a combination of two NRTIs as the backbone of many HIV treatment regimens."],
+["Lecture 11","Which drug inhibits HIV integrase?",["Maraviroc","Enfuvirtide","Raltegravir","Tenofovir"],2,"Raltegravir prevents integration of viral DNA into the host chromosome."],
+["Lecture 12","Which test is required before administering primaquine?",["Liver ultrasound","Hearing test","Visual acuity test","G6PD deficiency testing"],3,"Primaquine can cause hemolysis in patients with G6PD deficiency; testing is required before use."],
+["Lecture 12","Which adverse effect is associated with mefloquine?",["Neuropsychiatric disturbances","Orange-red urine","Optic neuritis","Bone marrow suppression"],0,"Mefloquine can cause insomnia, vivid dreams, mood changes and other psychiatric effects."],
+["Lecture 12","Which cardiovascular effect may occur with quinoline antimalarials?",["Severe hypoglycemia only","QT prolongation","Ototoxicity","Mycolic acid inhibition"],1,"Quinolines may cause QT prolongation and potentially serious ventricular arrhythmias."],
+["Lecture 12","Atovaquone resistance in Plasmodium falciparum is associated with mutations in:",["rpoB","katG","Pfcytb","embB"],2,"The lecture links atovaquone resistance to mutations in the parasite cytochrome b gene, Pfcytb."],
+["Lecture 12","Benzimidazoles primarily act by binding to:",["Ergosterol","Neuraminidase","DNA gyrase","Tubulin"],3,"Benzimidazoles bind parasite tubulin and interfere with microtubule function."],
+["Lecture 12","Which drug belongs to the benzimidazole group?",["Albendazole","Primaquine","Pentamidine","Ivermectin"],0,"Albendazole is a benzimidazole anthelmintic."],
+["Lecture 12","Ivermectin resistance may be associated with increased expression of:",["rpoB","P-glycoproteins","gyrA","UL97"],1,"P-glycoproteins can transport ivermectin out of cells and contribute to resistance."],
+["Lecture 12","Pentamidine resistance in Leishmania has been associated with changes in:",["Fungal ergosterol","Bacterial 30S ribosomes","Transporters such as AQP2 and PRP1","Viral neuraminidase"],2,"The lecture identifies transporter-related mechanisms, including AQP2 and PRP1, in pentamidine resistance."]
+);
+
+function renderQuiz(){
+ const quiz=document.getElementById("quiz");
  questions.forEach((q,i)=>{
- const a=document.querySelector(`input[name="q${i}"]:checked`);
- if(a){answered++;if(Number(a.value)===q[2])score++;}
+  const div=document.createElement("div");
+  div.className="q";
+  div.innerHTML=`<div class="topic">${q[0]} · Question ${i+1}</div><h3>${i+1}. ${q[1]}</h3>`+
+   q[2].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("");
+  quiz.appendChild(div);
  });
- const r=document.getElementById("result");
- r.innerHTML=`You scored ${score} / 30<br><small>Answered: ${answered} of 30</small>`;
- r.scrollIntoView({behavior:"smooth"});
+ quiz.addEventListener("change",()=>{
+  const n=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;
+  document.getElementById("count").textContent=`Answered: ${n} / ${questions.length}`;
+ });
 }
+function submitQuiz(){
+ const unanswered=questions.filter((q,i)=>!document.querySelector(`input[name="q${i}"]:checked`)).length;
+ if(unanswered>0 && !confirm(`You have ${unanswered} unanswered questions. Submit anyway?`))return;
+ let score=0,wrong=[];
+ questions.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  const val=chosen?Number(chosen.value):-1;
+  if(val===q[3])score++;
+  else wrong.push({i,q, val});
+ });
+ const pct=Math.round(score/questions.length*100);
+ let html=`<h2>نتيجتك النهائية</h2><div class="score">${score} / ${questions.length}<br><small>${pct}%</small></div>`;
+ html+=`<p><b>عدد الإجابات الصحيحة:</b> ${score}<br><b>عدد الأخطاء:</b> ${wrong.length}</p>`;
+ if(wrong.length===0)html+=`<div class="right">ممتاز! جميع إجاباتك صحيحة.</div>`;
+ else{
+  html+=`<h2>مراجعة الأخطاء – Correcting Your Mistakes</h2>`;
+  wrong.forEach(({i,q,val})=>{
+   const your=val===-1?"لم تجب عن السؤال":String.fromCharCode(65+val)+". "+q[2][val];
+   const correct=String.fromCharCode(65+q[3])+". "+q[2][q[3]];
+   html+=`<div class="wrong"><b>Question ${i+1}: ${q[1]}</b><br><br><b>إجابتك:</b> ${your}<br><b>الإجابة الصحيحة:</b> ${correct}<p class="explain"><b>الشرح:</b> ${q[4]}</p></div>`;
+  });
+ }
+ html+=`<button onclick="location.reload()">Retake Examination</button>`;
+ const result=document.getElementById("result");
+ result.innerHTML=html;
+ result.style.display="block";
+ document.getElementById("submit").style.display="none";
+ result.scrollIntoView({behavior:"smooth"});
+}
+renderQuiz();
 </script>
 </body>
 </html>
-

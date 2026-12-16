@@ -1,1 +1,82 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLS514 Fluoroquinolones Quiz</title>
+<style>
+body{font-family:Arial;background:#f3f5f9;color:#182235;margin:0;padding:18px}
+main{max-width:760px;margin:auto;background:white;padding:22px;border-radius:16px}
+h1{font-size:23px;color:#173d70}
+.q{padding:15px 0;border-bottom:1px solid #ddd}
+.q p{font-weight:bold}
+label{display:block;padding:9px;margin:5px 0;background:#f1f4f8;border-radius:8px}
+button{background:#174b85;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:17px;width:100%;margin-top:20px}
+#result{font-size:22px;font-weight:bold;margin-top:20px}
+small{color:#667}
+</style>
+</head>
+<body>
+<main>
+<h1>CLS514 – Fluoroquinolones</h1>
+<p><b>Comprehensive Quiz | 30 MCQs | 30 Marks</b></p>
+<p>Choose ONE best answer for each question.</p>
+<form id="quiz"></form>
+<button type="button" onclick="submitQuiz()">Submit Answers</button>
+<div id="result"></div>
+</main>
+<script>
+const questions = [
+["Which bacterial enzymes are the primary targets of fluoroquinolones?",["DNA polymerase and RNA polymerase","DNA gyrase and topoisomerase IV","Beta-lactamase and PBPs","Ribosomal subunits"],1],
+["Inhibition of DNA topoisomerases primarily results in:",["Increased protein synthesis","Impaired DNA replication and cell death","Enhanced cell wall formation","Increased folic acid synthesis"],1],
+["Which target is particularly important in Gram-negative bacteria?",["Topoisomerase IV","DNA gyrase","RNA polymerase","DNA ligase"],1],
+["Which is the key target in Gram-positive bacteria?",["DNA gyrase","Topoisomerase IV","Beta-lactamase","Transpeptidase"],1],
+["Why are fluoroquinolones relatively selective for bacteria?",["Human cells lack the bacterial target enzymes","They only enter bacterial cells","They inhibit human DNA synthesis","They target bacterial cell membranes only"],0],
+["Fluoroquinolones are described in the lecture as:",["Bacteriostatic","Bactericidal","Antifungal","Antiviral"],1],
+["Which statement best describes their spectrum of activity?",["Only Gram-positive bacteria","Only Gram-negative bacteria","Gram-positive, Gram-negative and atypical organisms","Only anaerobic bacteria"],2],
+["Which pharmacokinetic property is highlighted in the lecture?",["Poor oral bioavailability","Excellent oral bioavailability","No tissue distribution","Complete inactivation orally"],1],
+["Why did extensive use of fluoroquinolones contribute to resistance?",["Their narrow spectrum","They were overprescribed","They cannot reach tissues","They inhibit human enzymes"],1],
+["Ciprofloxacin has good activity against:",["Enteric Gram-negative bacteria","Enterococci","Streptococci pneumoniae","Anaerobes"],0],
+["Which organism is included among ciprofloxacin's good-activity targets?",["E. coli","Enterococcus","Streptococcus pneumoniae","Anaerobes"],0],
+["Ciprofloxacin has moderate activity against:",["Pseudomonas and atypical bacteria","Enterococci and anaerobes","All streptococci","Only MSSA"],0],
+["Which group is listed as having poor susceptibility to ciprofloxacin?",["E. coli and Proteus","H. influenzae","Staphylococci and Enterococci","Klebsiella"],2],
+["Which atypical organisms are listed with ciprofloxacin's moderate activity?",["Mycoplasma, Chlamydia and Legionella","E. coli, Proteus and Klebsiella","Staphylococci and Enterococci","Salmonella and Shigella"],0],
+["Levofloxacin, moxifloxacin and gemifloxacin have good activity against:",["Streptococcus pneumoniae","Enterococci","Anaerobes","Only Pseudomonas"],0],
+["Which of these fluoroquinolones has moderate activity against Pseudomonas according to the lecture?",["Moxifloxacin only","Gemifloxacin only","Levofloxacin only","All three equally"],2],
+["The lecture lists which adverse effect involving the nervous system?",["Photosensitivity","Dizziness and confusion","Tendon pigmentation","Hypoglycemia only"],1],
+["Which cardiovascular adverse effect is mentioned?",["Arrhythmias","Hypertension only","Bradycardia only","Heart valve rupture"],0],
+["Which dermatologic adverse effect is associated with fluoroquinolones?",["Photosensitivity","Hair loss","Skin thickening","Vitiligo"],0],
+["Which category is also included among fluoroquinolone adverse effects?",["Developmental effects","Renal stones only","Hearing loss only","Liver fibrosis only"],0],
+["Which of the following is NOT one of the four resistance mechanisms listed?",["Target-site mutation","Membrane permeability changes","Efflux","Increased ribosomal binding"],3],
+["Target-site mutations affect genes encoding which enzymes?",["Type II topoisomerases","Beta-lactamases","Ribosomal proteins","Cell wall synthases"],0],
+["Which set contains the genes associated with target-site resistance?",["gyrA, gyrB, parC and parE","blaTEM, mecA and vanA","ermA, ermB and tetM","rpoB, katG and inhA"],0],
+["How can target-site mutations cause fluoroquinolone resistance?",["Increase drug binding","Alter target structure and reduce drug-binding affinity","Increase antibiotic uptake","Destroy bacterial porins"],1],
+["Qnr proteins contribute to resistance by:",["Binding topoisomerase and preventing antibiotic intercalation","Destroying the bacterial cell wall","Increasing DNA gyrase production","Blocking protein synthesis"],0],
+["Plasmid-mediated quinolone resistance genes are abbreviated:",["PMQR","MDR","ESBL","MRSA"],0],
+["Which organism is given as an example in the Qnr mechanism?",["K. pneumoniae","S. aureus","P. aeruginosa","S. pneumoniae"],0],
+["The aac(6')-Ib-cr variant is associated with:",["Degradation of certain fluoroquinolones","Increased porin expression","DNA gyrase overproduction","Inhibition of efflux pumps"],0],
+["Down-regulation of outer membrane porins leads to:",["Increased membrane permeability","Increased MIC of fluoroquinolones and other drugs","Enhanced antibiotic entry","Loss of all resistance"],1],
+["Which efflux pump is associated with S. aureus in the lecture?",["NorA","patAB","acrAB-tolC","Qnr"],0]
+];
+const form=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+ const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+
+ q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("");
+ form.appendChild(d);
+});
+function submitQuiz(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+ const a=document.querySelector(`input[name="q${i}"]:checked`);
+ if(a){answered++;if(Number(a.value)===q[2])score++;}
+ });
+ const r=document.getElementById("result");
+ r.innerHTML=`You scored ${score} / 30<br><small>Answered: ${answered} of 30</small>`;
+ r.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
+
